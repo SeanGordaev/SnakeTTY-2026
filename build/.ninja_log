@@ -1,5 +1,0 @@
-# ninja log v7
-7	98	8178636573717524	CMakeFiles/app.dir/src/screen.c.obj	52d64ef1fae93070
-11	139	8178636573757538	CMakeFiles/app.dir/src/snake.c.obj	8fd23d5b6a3eea76
-3	1704	8178636573677526	CMakeFiles/app.dir/src/main.c.obj	1cecafdef82858da
-1706	1815	8178636590695520	app.exe	c40356f43179039

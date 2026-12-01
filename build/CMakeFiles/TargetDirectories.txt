@@ -1,3 +1,0 @@
-C:/Users/User/Documents/Programing/MyC_CPP/snakeOnC/build/CMakeFiles/app.dir
-C:/Users/User/Documents/Programing/MyC_CPP/snakeOnC/build/CMakeFiles/edit_cache.dir
-C:/Users/User/Documents/Programing/MyC_CPP/snakeOnC/build/CMakeFiles/rebuild_cache.dir
