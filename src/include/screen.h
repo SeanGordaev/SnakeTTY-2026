@@ -3,7 +3,7 @@
 
 #include "type.h"
 
-int snake_stand_on(short x, short y, const Snake_Node *sh);
+char snake_stand_on(short x, short y, const Snake_Node *sh);
 void draw_screen(char *screen, const Console_size *size, const Snake_Node *snake_head);
 
 

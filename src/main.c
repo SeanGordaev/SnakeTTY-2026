@@ -7,40 +7,39 @@
 
 CONSOLE_SCREEN_BUFFER_INFO csbi;
 
-void detect_key_press(User_move *mv, Console_size *console_size) {
+int detect_key_press(User_move *mv, Console_size *console_size) {
   short speed = 1;
   float console_aspect = ((float)console_size->w / console_size->h) / 2;
 
   if (GetKeyState('D') & 0x8000) {
     mv->on_x = 1 * speed * console_aspect;
     mv->on_y = 0;
+
+    return 0;
   }
-  if (GetKeyState('A') & 0x8000) {
+  else if (GetKeyState('A') & 0x8000) {
     mv->on_x = -1 * speed * console_aspect;
     mv->on_y = 0;
+
+    return 0;
   }
-  if (GetKeyState('W') & 0x8000) {
+  else if (GetKeyState('W') & 0x8000) {
     mv->on_y = -1 * speed;
     mv->on_x = 0;
+
+    return 0;
   }
-  if (GetKeyState('S') & 0x8000) {
+  else if (GetKeyState('S') & 0x8000) {
     mv->on_y = 1 * speed;
     mv->on_x = 0;
+
+    return 0;
   }
+
+  return 1;
 }
 
 
-void print_snake_node(Snake_Node *sh) {
-  Snake_Node *sh_pos = sh;
-  int i = 0;
-  while (sh_pos != NULL) {
-    i++;
-    printf("%d: %d, %d\n", i, sh_pos->S.x, sh_pos->S.y);
-
-    sh_pos = sh_pos->next_node;
-  }
-  printf("\n");
-}
 
 int main() {
 
@@ -72,25 +71,25 @@ int main() {
 
 
   while (1) {
-    draw_screen(screen, &size, snake_head);
+    // ------| Draw Screen |------
+    draw_screen(screen, &size, snake_head); // Create screen
+    printf("%s\n", screen); // draw screen
+    // ---------------------------
 
-    printf("%s\n", screen);
-
-
-    detect_key_press(&user_move, &size);
-
+    // ------| User Key Press |------
+    detect_key_press(&user_move, &size); // detect
 
     if (GetKeyState('F') & 0x8000) {
-      add_node_snake(snake_head, &user_move);
+        add_node_snake(snake_head, &user_move);
     }
+    // ---------------------------
 
     move_the_snake(snake_head, &user_move);
 
     Sleep(33);
-
   }
 
-  free(snake_head);
+  free_snake(snake_head);
 
   getc(stdin);
   return 0;
