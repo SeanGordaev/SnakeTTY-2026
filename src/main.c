@@ -4,6 +4,7 @@
 #include "screen.h"
 #include "snake.h"
 #include "type.h"
+#include "apple.h"
 
 CONSOLE_SCREEN_BUFFER_INFO csbi;
 
@@ -40,7 +41,6 @@ int detect_key_press(User_move *mv, Console_size *console_size) {
 }
 
 
-
 int main() {
 
   // Console Size
@@ -68,11 +68,14 @@ int main() {
   user_move.on_x = 0;
   user_move.on_y = 0;
 
-
+  // Apple
+  Apple apples[4];
+  short current_counter_apple = 3;
+  spawn_apples(apples, current_counter_apple, &size);
 
   while (1) {
     // ------| Draw Screen |------
-    draw_screen(screen, &size, snake_head); // Create screen
+    draw_screen(screen, &size, snake_head, apples, current_counter_apple); // Create screen
     printf("%s\n", screen); // draw screen
     // ---------------------------
 
@@ -86,7 +89,7 @@ int main() {
 
     move_the_snake(snake_head, &user_move);
 
-    Sleep(33);
+    Sleep(50);
   }
 
   free_snake(snake_head);

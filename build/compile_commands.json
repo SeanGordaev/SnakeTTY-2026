@@ -16,5 +16,11 @@
   "command": "C:\\winlibs-x86_64-posix-seh-gcc-15.2.0-mingw-w64msvcrt-13.0.0-r1\\mingw64\\bin\\gcc.exe -IC:/Users/User/Documents/Programing/MyC_CPP/snakeOnC/src/include -std=gnu17 -o CMakeFiles\\app.dir\\src\\snake.c.obj -c C:\\Users\\User\\Documents\\Programing\\MyC_CPP\\snakeOnC\\src\\snake.c",
   "file": "C:/Users/User/Documents/Programing/MyC_CPP/snakeOnC/src/snake.c",
   "output": "C:/Users/User/Documents/Programing/MyC_CPP/snakeOnC/build/CMakeFiles/app.dir/src/snake.c.obj"
+},
+{
+  "directory": "C:/Users/User/Documents/Programing/MyC_CPP/snakeOnC/build",
+  "command": "C:\\winlibs-x86_64-posix-seh-gcc-15.2.0-mingw-w64msvcrt-13.0.0-r1\\mingw64\\bin\\gcc.exe -IC:/Users/User/Documents/Programing/MyC_CPP/snakeOnC/src/include -std=gnu17 -o CMakeFiles\\app.dir\\src\\apple.c.obj -c C:\\Users\\User\\Documents\\Programing\\MyC_CPP\\snakeOnC\\src\\apple.c",
+  "file": "C:/Users/User/Documents/Programing/MyC_CPP/snakeOnC/src/apple.c",
+  "output": "C:/Users/User/Documents/Programing/MyC_CPP/snakeOnC/build/CMakeFiles/app.dir/src/apple.c.obj"
 }
 ]

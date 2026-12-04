@@ -14,18 +14,30 @@ char snake_stand_on(short x, short y, const Snake_Node *sh) {
   return 'N'; // means that not any of nodes of snake are on the position
 }
 
-void draw_screen(char *screen, const Console_size *size, const Snake_Node *snake_head) {
+int apple_stand_on(short x, short y, const Apple *apples, short size) {
+    for (short i = 0; i < size; ++i)
+        if (apples[i].x == x && apples[i].y == y) return 1;
+
+    return 0;
+}
+
+void draw_screen(char *screen, const Console_size *size, const Snake_Node *snake_head, Apple *apples, short apples_size) {
     for (short y = 0; y < size->h; ++y) {
         for (short x = 0; x < size->w; ++x) {
             int index = x + y * size->w;
 
+            if (apple_stand_on(x, y, apples, apples_size)) {
+                screen[index] = Apple_Char;
+                continue;
+            }
+
             char snake_char = snake_stand_on(x, y, snake_head);
             if (snake_char != 'N') {
                 screen[index] = snake_char;
+                continue;
             }
-            else {
-                screen[index] = ((y == size->h - 1 || y == 1) || (x == size->w - 1 || x == 0)) ? '#' : ' ';
-            }
+
+            screen[index] = ((y == size->h - 1 || y == 1) || (x == size->w - 1 || x == 0)) ? '#' : ' ';
         }
     }
 }

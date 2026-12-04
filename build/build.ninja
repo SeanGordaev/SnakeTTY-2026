@@ -65,6 +65,13 @@ build CMakeFiles/app.dir/src/snake.c.obj: C_COMPILER__app_unscanned_ C$:/Users/U
   OBJECT_DIR = CMakeFiles\app.dir
   OBJECT_FILE_DIR = CMakeFiles\app.dir\src
 
+build CMakeFiles/app.dir/src/apple.c.obj: C_COMPILER__app_unscanned_ C$:/Users/User/Documents/Programing/MyC_CPP/snakeOnC/src/apple.c || cmake_object_order_depends_target_app
+  DEP_FILE = CMakeFiles\app.dir\src\apple.c.obj.d
+  FLAGS = -std=gnu17
+  INCLUDES = -IC:/Users/User/Documents/Programing/MyC_CPP/snakeOnC/src/include
+  OBJECT_DIR = CMakeFiles\app.dir
+  OBJECT_FILE_DIR = CMakeFiles\app.dir\src
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target app
@@ -73,7 +80,7 @@ build CMakeFiles/app.dir/src/snake.c.obj: C_COMPILER__app_unscanned_ C$:/Users/U
 #############################################
 # Link the executable app.exe
 
-build app.exe: C_EXECUTABLE_LINKER__app_ CMakeFiles/app.dir/src/main.c.obj CMakeFiles/app.dir/src/screen.c.obj CMakeFiles/app.dir/src/snake.c.obj
+build app.exe: C_EXECUTABLE_LINKER__app_ CMakeFiles/app.dir/src/main.c.obj CMakeFiles/app.dir/src/screen.c.obj CMakeFiles/app.dir/src/snake.c.obj CMakeFiles/app.dir/src/apple.c.obj
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\app.dir
   POST_BUILD = cd .
