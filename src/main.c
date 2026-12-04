@@ -8,18 +8,17 @@
 
 CONSOLE_SCREEN_BUFFER_INFO csbi;
 
-int detect_key_press(User_move *mv, Console_size *console_size) {
+int detect_key_press(User_move *mv) {
   short speed = 1;
-  float console_aspect = ((float)console_size->w / console_size->h) / 2;
 
   if (GetKeyState('D') & 0x8000) {
-    mv->on_x = 1 * speed * console_aspect;
+    mv->on_x = 1 * speed;
     mv->on_y = 0;
 
     return 0;
   }
   else if (GetKeyState('A') & 0x8000) {
-    mv->on_x = -1 * speed * console_aspect;
+    mv->on_x = -1 * speed;
     mv->on_y = 0;
 
     return 0;
@@ -40,6 +39,17 @@ int detect_key_press(User_move *mv, Console_size *console_size) {
   return 1;
 }
 
+void check_snake_on_apple(Snake_Node *sh, Apple *apples, short size, const User_move *um) {
+    for (short i = 0; i < size; ++i) {
+        if (apples[i].x == -1) continue;
+
+        if (apples[i].x == sh->S.x && apples[i].y == sh->S.y) {
+            apples[i].x = -1;
+            apples[i].y = -1;
+            add_node_snake(sh, um);
+        }
+    }
+}
 
 int main() {
 
@@ -69,8 +79,8 @@ int main() {
   user_move.on_y = 0;
 
   // Apple
-  Apple apples[4];
-  short current_counter_apple = 3;
+  short current_counter_apple = 4;
+  Apple apples[current_counter_apple];
   spawn_apples(apples, current_counter_apple, &size);
 
   while (1) {
@@ -80,7 +90,7 @@ int main() {
     // ---------------------------
 
     // ------| User Key Press |------
-    detect_key_press(&user_move, &size); // detect
+    detect_key_press(&user_move); // detect
 
     if (GetKeyState('F') & 0x8000) {
         add_node_snake(snake_head, &user_move);
@@ -88,6 +98,8 @@ int main() {
     // ---------------------------
 
     move_the_snake(snake_head, &user_move);
+
+    check_snake_on_apple(snake_head, apples, current_counter_apple, &user_move);
 
     Sleep(50);
   }
