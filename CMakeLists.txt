@@ -12,6 +12,7 @@ add_executable(app
     src/screen.c
     src/snake.c
     src/apple.c
+    src/debug.c
 )
 
 target_include_directories(app PRIVATE
